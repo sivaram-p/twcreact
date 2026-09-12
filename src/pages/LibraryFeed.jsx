@@ -1,0 +1,254 @@
+import React, { useState, useEffect } from 'react';
+import GlassCard from '../components/GlassCard';
+import Modal from '../components/Modal';
+import { apiService } from '../services/api';
+
+export default function LibraryFeed() {
+  const [publications, setPublications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedDomain, setSelectedDomain] = useState('All');
+  const [yearFrom, setYearFrom] = useState('');
+  const [yearTo, setYearTo] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedPub, setSelectedPub] = useState(null);
+  const [shareNotice, setShareNotice] = useState('');
+
+  const loadPublications = async () => {
+    setLoading(true);
+    try {
+      const data = await apiService.getPublications({ domain: selectedDomain, search: searchQuery });
+      setPublications(data);
+    } catch (err) {
+      console.error('Failed to load publications:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadPublications();
+  }, [selectedDomain]);
+
+  const handleFork = async (id) => {
+    try {
+      const res = await apiService.forkPublication(id);
+      if (res.success) {
+        setPublications(prev => prev.map(p => p.id === id ? { ...p, forks: res.forks } : p));
+      }
+    } catch (err) {
+      console.error('Failed to fork publication:', err);
+    }
+  };
+
+  const handleShare = (pub) => {
+    const shareUrl = `${window.location.origin}/#library?id=${pub.id}`;
+    navigator.clipboard.writeText(shareUrl);
+    setShareNotice(`Link for "${pub.title.substring(0, 25)}..." copied to clipboard!`);
+    setTimeout(() => setShareNotice(''), 3500);
+  };
+
+  return (
+    <main className="flex-grow w-full max-w-[1440px] mx-auto px-4 md:px-12 py-8 flex flex-col gap-6 md:grid md:grid-cols-12">
+      {/* Toast Share Notification */}
+      {shareNotice && (
+        <div className="fixed top-20 right-6 z-50 bg-[#FBFF00] text-[#1c1d00] font-['JetBrains_Mono'] text-xs uppercase px-4 py-3 rounded shadow-[0_0_20px_rgba(251,255,0,0.5)] flex items-center gap-2 animate-bounce">
+          <span className="material-symbols-outlined text-sm">content_copy</span>
+          {shareNotice}
+        </div>
+      )}
+
+      {/* Sidebar / Filters (Desktop) */}
+      <aside className="hidden md:flex md:col-span-3 flex-col gap-6">
+        <GlassCard className="sticky top-24">
+          <h2 className="font-['Space_Grotesk'] text-xl font-semibold text-white mb-6 flex items-center gap-2">
+            <span className="material-symbols-outlined text-[#FBFF00] text-lg">filter_alt</span>
+            Filters
+          </h2>
+
+          <div className="space-y-4 font-['JetBrains_Mono'] text-xs">
+            {/* Domain Filter */}
+            <div className="flex flex-col gap-2">
+              <label className="text-gray-400">Research Domain</label>
+              <select
+                value={selectedDomain}
+                onChange={(e) => setSelectedDomain(e.target.value)}
+                className="bg-[#131314]/80 border border-white/20 text-gray-200 rounded p-2.5 focus:border-[#FBFF00] focus:ring-0 outline-none w-full transition-colors"
+              >
+                <option value="All">All Domains</option>
+                <option value="Cognitive Neuroscience">Cognitive Neuroscience</option>
+                <option value="Neuroinformatics">Neuroinformatics</option>
+                <option value="Computational Biology">Computational Biology</option>
+              </select>
+            </div>
+
+            {/* Year Range */}
+            <div className="flex flex-col gap-2">
+              <label className="text-gray-400">Publication Year</label>
+              <div className="flex gap-2">
+                <input
+                  type="number"
+                  placeholder="From (e.g. 2020)"
+                  value={yearFrom}
+                  onChange={(e) => setYearFrom(e.target.value)}
+                  className="bg-[#131314]/80 border border-white/20 text-gray-200 rounded p-2 w-full focus:border-[#FBFF00] outline-none text-xs"
+                />
+                <input
+                  type="number"
+                  placeholder="To (e.g. 2024)"
+                  value={yearTo}
+                  onChange={(e) => setYearTo(e.target.value)}
+                  className="bg-[#131314]/80 border border-white/20 text-gray-200 rounded p-2 w-full focus:border-[#FBFF00] outline-none text-xs"
+                />
+              </div>
+            </div>
+
+            {/* Search Input */}
+            <div className="flex flex-col gap-2 pt-2">
+              <label className="text-gray-400">Search Keywords</label>
+              <input
+                type="text"
+                placeholder="Title or abstract..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-[#131314]/80 border border-white/20 text-gray-200 rounded p-2 w-full focus:border-[#FBFF00] outline-none text-xs"
+              />
+            </div>
+
+            {/* Apply Button */}
+            <button
+              onClick={loadPublications}
+              className="btn-glass w-full py-2.5 mt-4 uppercase tracking-widest text-center cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span className="material-symbols-outlined text-sm">search</span>
+              Apply Filters
+            </button>
+          </div>
+        </GlassCard>
+      </aside>
+
+      {/* Main Feed Content */}
+      <section className="flex flex-col gap-6 md:col-span-9">
+        {/* Header Title & Sorting */}
+        <div className="flex justify-between items-center pb-2 border-b border-white/15">
+          <h2 className="font-['Space_Grotesk'] text-2xl font-bold text-white flex items-center gap-2">
+            <span className="material-symbols-outlined text-[#FBFF00]">library_books</span>
+            Recent Publications
+          </h2>
+          <div className="font-['JetBrains_Mono'] text-xs text-gray-400 flex items-center gap-2">
+            <span className="hover:text-[#FBFF00] cursor-pointer transition-colors">Sort: Newest</span>
+            <span className="material-symbols-outlined text-sm">sort</span>
+          </div>
+        </div>
+
+        {/* Loading State */}
+        {loading ? (
+          <div className="p-12 text-center text-gray-400 font-mono flex flex-col items-center gap-3">
+            <span className="material-symbols-outlined text-3xl animate-spin text-[#FBFF00]">progress_activity</span>
+            Loading neuroscience research repository...
+          </div>
+        ) : publications.length === 0 ? (
+          <div className="glass-panel p-12 text-center text-gray-400">
+            No research papers found matching your criteria. Try adjusting your filters.
+          </div>
+        ) : (
+          publications.map((paper) => (
+            <GlassCard key={paper.id} className="flex flex-col gap-4">
+              <div className="flex justify-between items-start gap-4">
+                <div>
+                  <div className="flex items-center gap-3 mb-2 font-['JetBrains_Mono'] text-xs text-[#FBFF00]">
+                    <span className="px-2 py-0.5 bg-[#FBFF00]/10 rounded border border-[#FBFF00]/30 uppercase">
+                      {paper.domain}
+                    </span>
+                    <span className="text-gray-400">Published: {paper.publishedDate}</span>
+                  </div>
+                  <h3 className="font-['Space_Grotesk'] text-xl md:text-2xl font-semibold text-white mb-1 leading-snug">
+                    {paper.title}
+                  </h3>
+                  <p className="text-gray-400 font-['JetBrains_Mono'] text-xs mb-3">
+                    Authors: {paper.authors}
+                  </p>
+                </div>
+
+                <div className="text-[#FBFF00] flex flex-col items-end shrink-0">
+                  <span className="font-['Space_Grotesk'] text-2xl font-bold">{paper.relevance}</span>
+                  <span className="font-['JetBrains_Mono'] text-[10px] text-gray-400 uppercase tracking-widest">
+                    Relevance
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-gray-300 font-['Geist'] text-sm leading-relaxed line-clamp-3">
+                {paper.abstract}
+              </p>
+
+              <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => handleFork(paper.id)}
+                    className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-base">fork_left</span>
+                    <span>Fork ({paper.forks})</span>
+                  </button>
+
+                  <button
+                    onClick={() => setSelectedPub(paper)}
+                    className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-base">rate_review</span>
+                    <span>Review ({paper.reviews})</span>
+                  </button>
+
+                  <button
+                    onClick={() => handleShare(paper)}
+                    className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-base">share</span>
+                    <span>Share</span>
+                  </button>
+                </div>
+
+                <button
+                  onClick={() => setSelectedPub(paper)}
+                  className="btn-primary px-4 py-2 font-['JetBrains_Mono'] text-xs uppercase font-bold tracking-wider cursor-pointer"
+                >
+                  Read Abstract
+                </button>
+              </div>
+            </GlassCard>
+          ))
+        )}
+
+        <button className="w-full py-4 glass-panel text-gray-300 hover:text-[#FBFF00] font-['JetBrains_Mono'] text-xs uppercase tracking-widest mt-2 cursor-pointer transition-colors">
+          Load More Results
+        </button>
+      </section>
+
+      {/* Publication Abstract Modal */}
+      <Modal
+        isOpen={!!selectedPub}
+        onClose={() => setSelectedPub(null)}
+        title={selectedPub?.title || 'Publication Abstract'}
+      >
+        {selectedPub && (
+          <div className="space-y-4">
+            <div className="flex justify-between items-center font-mono text-xs text-[#FBFF00]">
+              <span>Authors: {selectedPub.authors}</span>
+              <span>Published: {selectedPub.publishedDate}</span>
+            </div>
+            <p className="text-gray-200 text-sm leading-relaxed whitespace-pre-line">
+              {selectedPub.abstract}
+            </p>
+            <div className="flex gap-2 pt-2">
+              {selectedPub.tags?.map((tag, idx) => (
+                <span key={idx} className="px-2 py-1 bg-white/10 border border-white/20 text-xs font-mono text-[#FBFF00]">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </Modal>
+    </main>
+  );
+}
