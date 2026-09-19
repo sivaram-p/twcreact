@@ -34,11 +34,11 @@ export default function LoginPage({ onLogin, onNavigateToSignup }) {
           <div className="flex items-center justify-center gap-3 mb-3">
             <span className="material-symbols-outlined text-[#FBFF00] text-4xl">science</span>
             <h1 className="font-['Space_Grotesk'] font-bold text-2xl text-[#FBFF00] tracking-tight">
-              NEURO_RESEARCH
+              TECH WIN CLUB
             </h1>
           </div>
           <p className="font-['JetBrains_Mono'] text-xs text-gray-400 uppercase tracking-widest">
-            Kinetic Lab · Research Platform
+            Technology Research Platform
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export default function LoginPage({ onLogin, onNavigateToSignup }) {
 
         {/* Footer */}
         <p className="text-center mt-6 font-['JetBrains_Mono'] text-[10px] text-gray-600 uppercase tracking-wider">
-          Secured by Kinetic Lab · Research Division
+          Secured by Elder Board · Research Division
         </p>
       </div>
     </div>

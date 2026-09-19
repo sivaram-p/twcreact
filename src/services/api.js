@@ -222,3 +222,10 @@ export const apiService = {
     return !!localStorage.getItem('auth_token');
   }
 };
+
+
+let login=()=>{}
+let signup=()=>{}
+let getProfile=()=>{
+  
+}
