@@ -22,7 +22,7 @@ export default function Navigation({ activeTab, setActiveTab }) {
             science
           </span>
           <h1 className="font-['Space_Grotesk'] font-bold text-xl md:text-2xl text-[#FBFF00] tracking-tight m-0 leading-none">
-            NEURO_RESEARCH
+            tech win club
           </h1>
         </div>
 
