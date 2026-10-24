@@ -14,7 +14,7 @@ export default function Navigation({ activeTab, setActiveTab }) {
       {/* Sticky Top Header (Desktop & Mobile) */}
       <header className="sticky top-0 z-50 w-full bg-white/5 backdrop-blur-[14px] border-b border-white/15 px-4 md:px-12 py-3 flex items-center justify-between transition-all">
         {/* Brand Logo */}
-        <div 
+        <div
           onClick={() => setActiveTab('library')}
           className="flex items-center gap-3 cursor-pointer group"
         >
@@ -34,11 +34,10 @@ export default function Navigation({ activeTab, setActiveTab }) {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`font-['JetBrains_Mono'] text-xs uppercase tracking-widest px-3 py-1 transition-all duration-200 border-b-2 cursor-pointer ${
-                  isActive
+                className={`font-['JetBrains_Mono'] text-xs uppercase tracking-widest px-3 py-1 transition-all duration-200 border-b-2 cursor-pointer ${isActive
                     ? 'border-[#FBFF00] text-[#FBFF00] font-bold shadow-[inset_0_0_8px_rgba(251,255,0,0.3)] bg-white/5'
                     : 'border-transparent text-gray-300 hover:text-[#FBFF00] hover:border-white/30'
-                }`}
+                  }`}
               >
                 {item.label}
               </button>
@@ -48,7 +47,7 @@ export default function Navigation({ activeTab, setActiveTab }) {
 
         {/* User Profile Badge */}
         <div className="flex items-center gap-3">
-          <div 
+          <div
             onClick={() => setActiveTab('profile')}
             className="hidden md:flex flex-col text-right cursor-pointer"
           >
@@ -56,7 +55,7 @@ export default function Navigation({ activeTab, setActiveTab }) {
             <span className="text-[10px] text-[#FBFF00] font-mono">Neural Dynamics</span>
           </div>
 
-          <button 
+          <button
             onClick={() => setActiveTab('profile')}
             className="w-10 h-10 rounded-full bg-surface-variant border border-white/20 flex items-center justify-center overflow-hidden cursor-pointer hover:border-[#FBFF00] transition-colors"
           >
@@ -77,11 +76,10 @@ export default function Navigation({ activeTab, setActiveTab }) {
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center justify-center w-full h-full rounded transition-all cursor-pointer ${
-                isActive
+              className={`flex flex-col items-center justify-center w-full h-full rounded transition-all cursor-pointer ${isActive
                   ? 'text-[#FBFF00] font-bold bg-white/5 shadow-[inset_0_0_8px_rgba(251,255,0,0.25)]'
                   : 'text-gray-400 hover:text-[#FBFF00]'
-              }`}
+                }`}
             >
               <span className="material-symbols-outlined text-xl mb-0.5">
                 {item.icon}

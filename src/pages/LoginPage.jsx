@@ -103,9 +103,11 @@ export default function LoginPage({ onLogin, onNavigateToSignup }) {
 
             {/* Error Message */}
             {error && (
-              <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded px-3 py-2.5">
-                <span className="material-symbols-outlined text-red-400 text-sm">error</span>
-                <span className="font-['JetBrains_Mono'] text-xs text-red-400">{error}</span>
+              <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                <span className="material-symbols-outlined text-black text-sm">warning</span>
+                <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">
+                  {error}
+                </span>
               </div>
             )}
 

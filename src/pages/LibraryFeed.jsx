@@ -69,16 +69,23 @@ export default function LibraryFeed() {
             {/* Domain Filter */}
             <div className="flex flex-col gap-2">
               <label className="text-gray-400">Research Domain</label>
-              <select
-                value={selectedDomain}
-                onChange={(e) => setSelectedDomain(e.target.value)}
-                className="bg-[#131314]/80 border border-white/20 text-gray-200 rounded p-2.5 focus:border-[#FBFF00] focus:ring-0 outline-none w-full transition-colors"
-              >
-                <option value="All">All Domains</option>
-                <option value="Cognitive Neuroscience">Cognitive Neuroscience</option>
-                <option value="Neuroinformatics">Neuroinformatics</option>
-                <option value="Computational Biology">Computational Biology</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={selectedDomain}
+                  onChange={(e) => setSelectedDomain(e.target.value)}
+                  className="appearance-none bg-[#131314]/80 border border-white/20 text-gray-200 rounded py-2.5 pl-3 pr-10 focus:border-[#FBFF00] focus:ring-0 outline-none w-full transition-colors cursor-pointer"
+                >
+                  <option value="All" className="bg-[#131314] text-gray-200">All Domains</option>
+                  <option value="Cognitive Neuroscience" className="bg-[#131314] text-gray-200">Cognitive Neuroscience</option>
+                  <option value="Neuroinformatics" className="bg-[#131314] text-gray-200">Neuroinformatics</option>
+                  <option value="Computational Biology" className="bg-[#131314] text-gray-200">Computational Biology</option>
+                </select>
+
+                {/* Custom Arrow Icon perfectly placed */}
+                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-base pointer-events-none">
+                  expand_more
+                </span>
+              </div>
             </div>
 
             {/* Year Range */}
