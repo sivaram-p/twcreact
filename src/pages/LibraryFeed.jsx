@@ -162,8 +162,8 @@ export default function LibraryFeed() {
             <GlassCard key={paper.id} className="flex flex-col gap-4">
               <div className="flex justify-between items-start gap-4">
                 <div>
-                  <div className="flex items-center gap-3 mb-2 font-['JetBrains_Mono'] text-xs text-[#FBFF00]">
-                    <span className="px-2 py-0.5 bg-[#FBFF00]/10 rounded border border-[#FBFF00]/30 uppercase">
+                  <div className="flex items-center gap-3 mb-2 font-['JetBrains_Mono'] text-xs">
+                    <span className="domain-tag">
                       {paper.domain}
                     </span>
                     <span className="text-gray-400">Published: {paper.publishedDate}</span>

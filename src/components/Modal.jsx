@@ -31,7 +31,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
             onClick={onClose}
             className="btn-primary px-5 py-2 text-xs uppercase tracking-wider"
           >
-            Close
+            Read Document
           </button>
         </div>
       </div>

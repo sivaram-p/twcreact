@@ -173,12 +173,8 @@ export default function ProfilePage({ onLogout }) {
               <h3 className="text-lg font-bold text-white">Synaptic Weight Decay in Artificial Neural Networks</h3>
               <p className="text-gray-400 text-xs font-['JetBrains_Mono']">Journal of Computational Neuroscience • Oct 2023</p>
               <div className="flex gap-2 mt-1">
-                <span className="px-2 py-0.5 bg-white/5 border border-white/15 rounded text-[11px] font-['JetBrains_Mono'] text-[#FBFF00]">
-                  Machine Learning
-                </span>
-                <span className="px-2 py-0.5 bg-white/5 border border-white/15 rounded text-[11px] font-['JetBrains_Mono'] text-[#FBFF00]">
-                  Neuroscience
-                </span>
+                <span className="domain-tag">Machine Learning</span>
+                <span className="domain-tag">Neuroscience</span>
               </div>
             </div>
 
@@ -199,12 +195,8 @@ export default function ProfilePage({ onLogout }) {
               <h3 className="text-lg font-bold text-white">Predictive Coding Models of Visual Cortex Processing</h3>
               <p className="text-gray-400 text-xs font-['JetBrains_Mono']">Nature Neuroscience Review • May 2023</p>
               <div className="flex gap-2 mt-1">
-                <span className="px-2 py-0.5 bg-white/5 border border-white/15 rounded text-[11px] font-['JetBrains_Mono'] text-[#FBFF00]">
-                  Vision
-                </span>
-                <span className="px-2 py-0.5 bg-white/5 border border-white/15 rounded text-[11px] font-['JetBrains_Mono'] text-[#FBFF00]">
-                  Predictive Coding
-                </span>
+                <span className="domain-tag">Vision</span>
+                <span className="domain-tag">Predictive Coding</span>
               </div>
             </div>
 

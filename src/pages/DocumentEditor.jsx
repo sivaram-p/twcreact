@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import MetadataBlock from '../components/editor/MetadataBlock';
 import AbstractBlock from '../components/editor/AbstractBlock';
 import BodySection from '../components/editor/BodySection';
@@ -43,6 +43,7 @@ export default function DocumentEditor() {
   const [usedCitations, setUsedCitations] = useState([]);
   const [savingStatus, setSavingStatus] = useState('All changes saved');
   const [toast, setToast] = useState(null);
+  const [activeBlock, setActiveBlock] = useState('block-metadata');
 
   // Modal states
   const [figureModal, setFigureModal] = useState({ open: false });
@@ -75,6 +76,34 @@ export default function DocumentEditor() {
     }).map(r => r.id);
     setUsedCitations(cited);
   }, [sections, references]);
+
+  // ─── Scroll-spy ─────────────────────────────────────────────────────────
+  // rootMargin: top=-116px hides everything above the sticky headers;
+  // bottom=-50% means only the block in the top half of the remaining space is active.
+  useEffect(() => {
+    const ids = ['block-metadata', 'block-abstract', ...sections.map(s => `section-${s.id}`), 'block-references'];
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) setActiveBlock(visible[0].target.id);
+      },
+      { root: null, rootMargin: '-120px 0px -45% 0px', threshold: 0 }
+    );
+    const t = setTimeout(() => {
+      ids.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    }, 150);
+    return () => { obs.disconnect(); clearTimeout(t); };
+  }, [sections]);
+
+  // ─── Scroll-to (scroll-margin-top CSS handles sticky header offset) ──────
+  const scrollToBlock = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // scrollIntoView respects scroll-margin-top set on the element in CSS
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // ─── Section Ops ─────────────────────────────────────────────────────────
   const addSection = (title) => {
@@ -234,22 +263,35 @@ export default function DocumentEditor() {
         <aside className="editor-outline">
           <div className="outline-title">DOCUMENT OUTLINE</div>
           <nav className="outline-nav">
-            <div className="outline-node fixed-node">
+            <div
+              className={`outline-node fixed-node ${activeBlock === 'block-metadata' ? 'outline-active' : ''}`}
+              onClick={() => scrollToBlock('block-metadata')}
+            >
               <span className="material-symbols-outlined">lock</span>
               <span>Metadata Block</span>
             </div>
-            <div className="outline-node fixed-node">
+            <div
+              className={`outline-node fixed-node ${activeBlock === 'block-abstract' ? 'outline-active' : ''}`}
+              onClick={() => scrollToBlock('block-abstract')}
+            >
               <span className="material-symbols-outlined">lock</span>
               <span>Abstract</span>
             </div>
             <div className="outline-separator">── MAIN BODY ──</div>
             {sections.map((s, i) => (
-              <div key={s.id} className="outline-node section-node">
+              <div
+                key={s.id}
+                className={`outline-node section-node ${activeBlock === `section-${s.id}` ? 'outline-active' : ''}`}
+                onClick={() => scrollToBlock(`section-${s.id}`)}
+              >
                 <span className="outline-num">{i + 1}.</span>
                 <span>{s.title || 'Untitled Section'}</span>
               </div>
             ))}
-            <div className="outline-node fixed-node">
+            <div
+              className={`outline-node fixed-node ${activeBlock === 'block-references' ? 'outline-active' : ''}`}
+              onClick={() => scrollToBlock('block-references')}
+            >
               <span className="material-symbols-outlined">lock</span>
               <span>References</span>
             </div>
@@ -292,10 +334,10 @@ export default function DocumentEditor() {
         {/* ── Document Canvas ── */}
         <main className="editor-canvas">
           {/* Block 1: Metadata */}
-          <MetadataBlock metadata={metadata} onChange={setMetadata} />
+          <div id="block-metadata"><MetadataBlock metadata={metadata} onChange={setMetadata} /></div>
 
           {/* Block 2: Abstract */}
-          <AbstractBlock content={abstract} onChange={setAbstract} onWarning={setActiveWarning} />
+          <div id="block-abstract" style={{ marginTop: '20px' }}><AbstractBlock content={abstract} onChange={setAbstract} onWarning={setActiveWarning} /></div>
 
           {/* Block 3: Main Body Sections */}
           <div className="body-sections-wrapper">
@@ -348,11 +390,13 @@ export default function DocumentEditor() {
           </div>
 
           {/* Block 4: References */}
-          <ReferencesBlock
-            references={references}
-            usedCitations={usedCitations}
-            onChange={handleReferencesChange}
-          />
+          <div id="block-references" style={{ marginTop: '20px' }}>
+            <ReferencesBlock
+              references={references}
+              usedCitations={usedCitations}
+              onChange={handleReferencesChange}
+            />
+          </div>
         </main>
       </div>
 
