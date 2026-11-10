@@ -1,0 +1,507 @@
+openapi: 3.0.3
+info:
+  title: Tech Win Club (NEURO_RESEARCH) API Contract
+  description: Consumer-Driven Contract specification derived from the completed React frontend.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local Django Development Server
+  - url: /api/v1
+    description: Production relative API root
+
+paths:
+  /auth/signup/:
+    post:
+      summary: Register a new researcher
+      operationId: authSignup
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+      responses:
+        '201':
+          description: User created successfully with JWT session tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSuccessResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+
+  /auth/login/:
+    post:
+      summary: Authenticate user credentials
+      operationId: authLogin
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Logged in successfully with JWT session tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSuccessResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  /auth/token/refresh/:
+    post:
+      summary: Refresh JWT access token
+      operationId: authTokenRefresh
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - refresh
+              properties:
+                refresh:
+                  type: string
+      responses:
+        '200':
+          description: New access token issued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access:
+                    type: string
+                  refresh:
+                    type: string
+
+  /publications/:
+    get:
+      summary: Retrieve list of research publications
+      operationId: getPublications
+      tags:
+        - Publications
+      parameters:
+        - name: domain
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter by domain (e.g., 'Cognitive Neuroscience', 'Neuroinformatics', 'All')
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Full-text search across titles and abstracts
+      responses:
+        '200':
+          description: List of publications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Publication'
+
+  /publications/{id}/fork/:
+    post:
+      summary: Fork / replicate a publication
+      operationId: forkPublication
+      tags:
+        - Publications
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Publication ID (e.g. pub-001)
+      responses:
+        '200':
+          description: Fork count incremented
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  forks:
+                    type: integer
+                    example: 13
+
+  /profile/:
+    get:
+      summary: Get authenticated researcher profile & statistics
+      operationId: getProfile
+      security:
+        - BearerAuth: []
+      tags:
+        - Profile
+      responses:
+        '200':
+          description: Profile details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetail'
+
+  /profile/follow/:
+    post:
+      summary: Toggle following status of the researcher profile
+      operationId: toggleFollow
+      security:
+        - BearerAuth: []
+      tags:
+        - Profile
+      responses:
+        '200':
+          description: Follow status updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  following:
+                    type: boolean
+                    example: true
+
+  /settings/:
+    get:
+      summary: Get user notification and display settings
+      operationId: getSettings
+      security:
+        - BearerAuth: []
+      tags:
+        - Settings
+      responses:
+        '200':
+          description: Current settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSettings'
+    put:
+      summary: Update user settings
+      operationId: updateSettings
+      security:
+        - BearerAuth: []
+      tags:
+        - Settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserSettings'
+      responses:
+        '200':
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  settings:
+                    $ref: '#/components/schemas/UserSettings'
+
+  /documents/:
+    post:
+      summary: Save draft or publish academic paper
+      operationId: saveDocument
+      security:
+        - BearerAuth: []
+      tags:
+        - Document Editor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentPayload'
+      responses:
+        '201':
+          description: Document saved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  id:
+                    type: string
+                    example: doc-1709827361
+                  timestamp:
+                    type: string
+                    format: date-time
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: researcher@institute.edu
+        password:
+          type: string
+          format: password
+          example: SecurePassword123!
+
+    SignupRequest:
+      type: object
+      required:
+        - fullName
+        - email
+        - institution
+        - domain
+        - password
+      properties:
+        fullName:
+          type: string
+          example: Dr. Sarah Connor
+        email:
+          type: string
+          format: email
+          example: sarah.connor@institute.edu
+        institution:
+          type: string
+          example: MIT Cognitive Science Lab
+        domain:
+          type: string
+          example: Cognitive Neuroscience
+        password:
+          type: string
+          format: password
+          example: SecurePassword123!
+        confirmPassword:
+          type: string
+          example: SecurePassword123!
+        agreeTerms:
+          type: boolean
+          example: true
+
+    AuthSuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        token:
+          type: string
+          description: JWT Access Token
+        refresh:
+          type: string
+          description: JWT Refresh Token
+        user:
+          type: object
+          properties:
+            name:
+              type: string
+              example: Dr. Elena Rostova
+            email:
+              type: string
+              example: researcher@institute.edu
+
+    Publication:
+      type: object
+      required:
+        - id
+        - title
+        - authors
+        - domain
+        - publishedDate
+        - relevance
+        - abstract
+        - forks
+        - reviews
+        - bookmarked
+        - tags
+      properties:
+        id:
+          type: string
+          example: pub-001
+        title:
+          type: string
+          example: Synaptic Plasticity Modeling via Quantum Annealing Algorithms
+        authors:
+          type: string
+          example: Dr. A. Chen, Dr. K. Reynolds, et al.
+        domain:
+          type: string
+          example: Cognitive Neuroscience
+        publishedDate:
+          type: string
+          example: Oct 2023
+        relevance:
+          type: number
+          format: float
+          example: 98.4
+        abstract:
+          type: string
+          example: This paper proposes a novel framework for simulating synaptic plasticity...
+        forks:
+          type: integer
+          example: 12
+        reviews:
+          type: integer
+          example: 4
+        bookmarked:
+          type: boolean
+          example: false
+        tags:
+          type: array
+          items:
+            type: string
+          example: ["Cognitive Neuro", "Quantum Bio"]
+
+    UserProfile:
+      type: object
+      required:
+        - name
+        - title
+        - bio
+        - avatarUrl
+        - stats
+        - following
+      properties:
+        name:
+          type: string
+          example: Dr. Elena Rostova
+        title:
+          type: string
+          example: Principal Investigator, Neural Dynamics
+        bio:
+          type: string
+          example: Focusing on the intersection of cognitive neuroscience and machine learning architectures.
+        avatarUrl:
+          type: string
+          format: uri
+          example: https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80
+        stats:
+          type: object
+          properties:
+            publishedPapers:
+              type: integer
+              example: 42
+            papersThisYear:
+              type: integer
+              example: 3
+            datasetForks:
+              type: integer
+              example: 1284
+            globalRank:
+              type: string
+              example: Top 5%
+            peerReviews:
+              type: integer
+              example: 87
+            status:
+              type: string
+              example: Active Reviewer
+        following:
+          type: boolean
+          example: false
+
+    UserSettings:
+      type: object
+      properties:
+        emailSummaries:
+          type: boolean
+          example: false
+        realtimeAlerts:
+          type: boolean
+          example: true
+        collaborationMentions:
+          type: boolean
+          example: false
+        theme:
+          type: string
+          example: dark
+
+    DocumentPayload:
+      type: object
+      properties:
+        metadata:
+          type: object
+          properties:
+            title:
+              type: string
+            authors:
+              type: array
+              items:
+                type: object
+            keywords:
+              type: string
+        abstract:
+          type: string
+        sections:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              title:
+                type: string
+              content:
+                type: string
+        references:
+          type: array
+          items:
+            type: object
+
+    ErrorDetail:
+      type: object
+      properties:
+        detail:
+          type: string
+          example: No active account found with the given credentials
+
