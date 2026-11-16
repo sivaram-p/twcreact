@@ -2,10 +2,20 @@ import React, { useState, useEffect } from 'react';
 import GlassCard from '../components/GlassCard';
 import { apiService } from '../services/api';
 
+const AUTHOR_PUBS = [
+  { id: 'ap-1', title: 'Synaptic Weight Decay in Artificial Neural Networks', journal: 'Journal of Computational Neuroscience', date: 'Oct 2023', tags: ['Machine Learning', 'Neuroscience'], views: '4.2k', bookmarks: 312, vouches: 89 },
+  { id: 'ap-2', title: 'Predictive Coding Models of Visual Cortex Processing', journal: 'Nature Neuroscience Review', date: 'May 2023', tags: ['Vision', 'Predictive Coding'], views: '8.1k', bookmarks: 890, vouches: 234 },
+  { id: 'ap-3', title: 'Bayesian Inference in Spiking Neural Network Architectures', journal: 'Neural Computation', date: 'Feb 2023', tags: ['Bayesian', 'Spiking Networks'], views: '3.6k', bookmarks: 201, vouches: 67 },
+  { id: 'ap-4', title: 'Recurrent Dynamics and Chaos in Cortical Microcircuits', journal: 'PLOS Computational Biology', date: 'Nov 2022', tags: ['Dynamics', 'Cortical'], views: '5.9k', bookmarks: 445, vouches: 112 },
+  { id: 'ap-5', title: 'Transfer Learning for Neural Signal Decoding', journal: 'IEEE Trans. Neural Sys.', date: 'Aug 2022', tags: ['Transfer Learning', 'BCI'], views: '2.4k', bookmarks: 178, vouches: 55 },
+  { id: 'ap-6', title: 'Graph Neural Networks for Connectome Analysis', journal: 'NeuroImage', date: 'Mar 2022', tags: ['Graph NN', 'Connectome'], views: '6.7k', bookmarks: 523, vouches: 143 },
+];
+
 export default function ProfilePage({ onLogout }) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [messageToast, setMessageToast] = useState('');
+  const [pubSearch, setPubSearch] = useState('');
 
   useEffect(() => {
     async function fetchProfileData() {
@@ -34,6 +44,11 @@ export default function ProfilePage({ onLogout }) {
     setMessageToast('Messaging channel initiated with Dr. Elena Rostova...');
     setTimeout(() => setMessageToast(''), 3500);
   };
+
+  const filteredPubs = AUTHOR_PUBS.filter(p =>
+    p.title.toLowerCase().includes(pubSearch.toLowerCase()) ||
+    p.tags.some(t => t.toLowerCase().includes(pubSearch.toLowerCase()))
+  );
 
   if (loading || !profile) {
     return (
@@ -129,8 +144,8 @@ export default function ProfilePage({ onLogout }) {
         {/* Card 2 */}
         <GlassCard hoverEffect={true} className="flex flex-col gap-2">
           <div className="flex items-center gap-2 text-gray-400 font-['JetBrains_Mono'] text-xs">
-            <span className="material-symbols-outlined text-[#FBFF00]">fork_right</span>
-            <span>Dataset Forks</span>
+            <span className="material-symbols-outlined text-[#FBFF00]">volunteer_activism</span>
+            <span>Researcher Vouches</span>
           </div>
           <div className="font-['Space_Grotesk'] text-4xl font-bold text-white my-1">
             {profile.stats.datasetForks.toLocaleString()}
@@ -162,55 +177,47 @@ export default function ProfilePage({ onLogout }) {
             <span className="material-symbols-outlined text-[#FBFF00]">history_edu</span>
             Author's Recent Publications
           </h2>
-          <button className="text-[#FBFF00] hover:text-white transition-colors font-['JetBrains_Mono'] text-xs uppercase flex items-center gap-1 cursor-pointer">
-            View All <span className="material-symbols-outlined text-sm">arrow_forward</span>
-          </button>
+          <input
+            type="text"
+            placeholder="Search publications..."
+            value={pubSearch}
+            onChange={e => setPubSearch(e.target.value)}
+            className="bg-[#131314]/80 border border-white/20 text-gray-200 rounded py-1.5 pl-3 pr-3 focus:border-[#FBFF00] outline-none text-xs font-['JetBrains_Mono'] w-48"
+          />
         </div>
 
         <div className="grid grid-cols-1 gap-4">
-          <GlassCard hoverEffect={true} className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
-            <div className="flex-grow flex flex-col gap-2">
-              <h3 className="text-lg font-bold text-white">Synaptic Weight Decay in Artificial Neural Networks</h3>
-              <p className="text-gray-400 text-xs font-['JetBrains_Mono']">Journal of Computational Neuroscience • Oct 2023</p>
-              <div className="flex gap-2 mt-1">
-                <span className="domain-tag">Machine Learning</span>
-                <span className="domain-tag">Neuroscience</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4 text-gray-400 font-['JetBrains_Mono'] text-xs">
-              <div className="flex items-center gap-1">
-                <span className="material-symbols-outlined text-base text-[#FBFF00]">visibility</span>
-                <span>4.2k</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="material-symbols-outlined text-base text-[#FBFF00]">bookmark</span>
-                <span>312</span>
-              </div>
-            </div>
-          </GlassCard>
-
-          <GlassCard hoverEffect={true} className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
-            <div className="flex-grow flex flex-col gap-2">
-              <h3 className="text-lg font-bold text-white">Predictive Coding Models of Visual Cortex Processing</h3>
-              <p className="text-gray-400 text-xs font-['JetBrains_Mono']">Nature Neuroscience Review • May 2023</p>
-              <div className="flex gap-2 mt-1">
-                <span className="domain-tag">Vision</span>
-                <span className="domain-tag">Predictive Coding</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4 text-gray-400 font-['JetBrains_Mono'] text-xs">
-              <div className="flex items-center gap-1">
-                <span className="material-symbols-outlined text-base text-[#FBFF00]">visibility</span>
-                <span>8.1k</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="material-symbols-outlined text-base text-[#FBFF00]">bookmark</span>
-                <span>890</span>
-              </div>
-            </div>
-          </GlassCard>
+          {filteredPubs.length === 0 ? (
+            <div className="glass-panel p-8 text-center text-gray-400 font-['JetBrains_Mono'] text-xs">No publications match your search.</div>
+          ) : (
+            filteredPubs.map(pub => (
+              <GlassCard key={pub.id} hoverEffect={true} className="flex flex-col gap-3">
+                <div className="flex flex-col gap-2">
+                  <h3 className="font-['Space_Grotesk'] text-base font-bold text-white leading-snug">{pub.title}</h3>
+                  <p className="text-gray-400 text-xs font-['JetBrains_Mono']">{pub.journal} • {pub.date}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {pub.tags.map(tag => (
+                      <span key={tag} className="domain-tag">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-center gap-4 text-gray-400 font-['JetBrains_Mono'] text-xs pt-1 border-t border-white/10">
+                  <div className="flex items-center gap-1">
+                    <span className="material-symbols-outlined text-base text-[#FBFF00]">volunteer_activism</span>
+                    <span>{pub.vouches}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <span className="material-symbols-outlined text-base text-[#FBFF00]">visibility</span>
+                    <span>{pub.views}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <span className="material-symbols-outlined text-base text-[#FBFF00]">bookmark</span>
+                    <span>{pub.bookmarks}</span>
+                  </div>
+                </div>
+              </GlassCard>
+            ))
+          )}
         </div>
       </section>
     </main>

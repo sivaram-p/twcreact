@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import GlassCard from '../components/GlassCard';
 import Modal from '../components/Modal';
 import { apiService } from '../services/api';
+import DocumentViewer from './DocumentViewer';
 
 export default function LibraryFeed() {
   const [publications, setPublications] = useState([]);
@@ -11,6 +12,7 @@ export default function LibraryFeed() {
   const [yearTo, setYearTo] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPub, setSelectedPub] = useState(null);
+  const [readingPub, setReadingPub] = useState(null);
   const [shareNotice, setShareNotice] = useState('');
 
   const loadPublications = async () => {
@@ -29,14 +31,14 @@ export default function LibraryFeed() {
     loadPublications();
   }, [selectedDomain]);
 
-  const handleFork = async (id) => {
+  const handleVouch = async (id) => {
     try {
-      const res = await apiService.forkPublication(id);
+      const res = await apiService.vouchPublication(id);
       if (res.success) {
         setPublications(prev => prev.map(p => p.id === id ? { ...p, forks: res.forks } : p));
       }
     } catch (err) {
-      console.error('Failed to fork publication:', err);
+      console.error('Failed to vouch publication:', err);
     }
   };
 
@@ -48,6 +50,12 @@ export default function LibraryFeed() {
   };
 
   return (
+    <>
+    {/* Full-screen Document Viewer overlay */}
+    {readingPub && (
+      <DocumentViewer publication={readingPub} onClose={() => setReadingPub(null)} />
+    )}
+    {!readingPub && (
     <main className="flex-grow w-full max-w-[1440px] mx-auto px-4 md:px-12 py-8 flex flex-col gap-6 md:grid md:grid-cols-12">
       {/* Toast Share Notification */}
       {shareNotice && (
@@ -191,11 +199,11 @@ export default function LibraryFeed() {
               <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
                 <div className="flex gap-4">
                   <button
-                    onClick={() => handleFork(paper.id)}
+                    onClick={() => handleVouch(paper.id)}
                     className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-base">fork_left</span>
-                    <span>Fork ({paper.forks})</span>
+                    <span className="material-symbols-outlined text-base">volunteer_activism</span>
+                    <span>Vouch ({paper.vouches ?? paper.forks})</span>
                   </button>
 
                   <button
@@ -205,7 +213,6 @@ export default function LibraryFeed() {
                     <span className="material-symbols-outlined text-base">rate_review</span>
                     <span>Review ({paper.reviews})</span>
                   </button>
-
                   <button
                     onClick={() => handleShare(paper)}
                     className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
@@ -236,6 +243,7 @@ export default function LibraryFeed() {
         isOpen={!!selectedPub}
         onClose={() => setSelectedPub(null)}
         title={selectedPub?.title || 'Publication Abstract'}
+        onReadDocument={() => { setReadingPub(selectedPub); setSelectedPub(null); }}
       >
         {selectedPub && (
           <div className="space-y-4">
@@ -257,5 +265,7 @@ export default function LibraryFeed() {
         )}
       </Modal>
     </main>
+    )}
+    </>
   );
 }

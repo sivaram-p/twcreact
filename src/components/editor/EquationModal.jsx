@@ -3,16 +3,16 @@ import React, { useState, useEffect } from 'react';
 const GREEK = ['α','β','γ','δ','ε','ζ','η','θ','ι','κ','λ','μ','ν','ξ','π','ρ','σ','τ','υ','φ','χ','ψ','ω','Α','Β','Γ','Δ','Θ','Λ','Π','Σ','Φ','Ψ','Ω'];
 const OPERATORS = ['∑','∏','∫','∬','∂','∇','∞','√','∛','±','×','÷','≤','≥','≠','≈','∈','∉','⊂','⊃','∪','∩','→','⟹','⟺'];
 const STRUCTURES = [
-  { label: 'Fraction', latex: '\\frac{a}{b}' },
-  { label: 'Square Root', latex: '\\sqrt{x}' },
-  { label: 'Superscript', latex: 'x^{n}' },
-  { label: 'Subscript', latex: 'x_{i}' },
-  { label: 'Integral', latex: '\\int_{a}^{b} f(x) dx' },
-  { label: 'Sum', latex: '\\sum_{i=1}^{n} x_i' },
-  { label: 'Limit', latex: '\\lim_{x \\to 0}' },
-  { label: 'Matrix 2×2', latex: '\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}' },
-  { label: 'Norm', latex: '\\|x\\|' },
-  { label: 'Partial', latex: '\\frac{\\partial f}{\\partial x}' },
+  { label: 'Fraction', display: 'a/b', insert: 'a/b' },
+  { label: 'Square Root', display: '√x', insert: '√x' },
+  { label: 'Superscript', display: 'xⁿ', insert: 'x^n' },
+  { label: 'Subscript', display: 'xᵢ', insert: 'x_i' },
+  { label: 'Integral', display: '∫ₐᵇ f(x)dx', insert: '∫_a^b f(x) dx' },
+  { label: 'Sum', display: 'Σᵢ₌₁ⁿ xᵢ', insert: 'Σ_{i=1}^{n} x_i' },
+  { label: 'Limit', display: 'lim_{x→0}', insert: 'lim_{x→0}' },
+  { label: 'Matrix 2×2', display: '[a b; c d]', insert: '[a b; c d]' },
+  { label: 'Norm', display: '‖x‖', insert: '‖x‖' },
+  { label: 'Partial', display: '∂f/∂x', insert: '∂f/∂x' },
 ];
 
 function renderLatexPreview(latex) {
@@ -28,7 +28,7 @@ export default function EquationModal({ isOpen, onClose, onInsert }) {
   if (!isOpen) return null;
 
   const insertSymbol = (sym) => setLatex(p => p + sym);
-  const insertStructure = (struct) => setLatex(p => p + struct.latex);
+  const insertStructure = (struct) => setLatex(p => p + struct.insert);
 
   const handleInsert = () => {
     onInsert({ latex, label });
@@ -108,8 +108,9 @@ export default function EquationModal({ isOpen, onClose, onInsert }) {
                 <div className="modal-section-label">STRUCTURES & OPERATIONS</div>
                 <div className="eq-structures">
                   {STRUCTURES.map(s => (
-                    <button key={s.label} className="eq-struct-btn" onClick={() => insertStructure(s)} title={s.latex}>
-                      {s.label}
+                    <button key={s.label} className="eq-struct-btn" onClick={() => insertStructure(s)} title={s.label}>
+                      <span style={{ fontSize: '15px', display: 'block' }}>{s.display}</span>
+                      <span style={{ fontSize: '9px', opacity: 0.6, display: 'block', marginTop: '2px' }}>{s.label}</span>
                     </button>
                   ))}
                 </div>

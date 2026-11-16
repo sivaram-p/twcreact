@@ -6,6 +6,18 @@ export default function LoginPage({ onLogin, onNavigateToSignup }) {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showForgotKey, setShowForgotKey] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [forgotError, setForgotError] = useState('');
+
+  const handleSendOTP = () => {
+    if (!forgotEmail.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      setForgotError('Enter a valid institutional email.');
+      return;
+    }
+    setForgotError('');
+    // TODO: integrate OTP send API
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -44,6 +56,62 @@ export default function LoginPage({ onLogin, onNavigateToSignup }) {
 
         {/* Login Card */}
         <div className="glass-panel rounded-lg p-8 border border-white/15 shadow-[0_8px_40px_rgba(0,0,0,0.6)]">
+
+          {showForgotKey ? (
+            /* ── Forgot Access Key panel ── */
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-[#FBFF00] text-2xl">key_off</span>
+                <h2 className="font-['Space_Grotesk'] text-xl font-semibold text-white">Recover Access Key</h2>
+              </div>
+              <p className="font-['Geist'] text-sm text-gray-400 -mt-3">
+                Enter your institutional email to receive a one-time verification code.
+              </p>
+
+              {/* Email input */}
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-lg">
+                  alternate_email
+                </span>
+                <input
+                  type="email"
+                  value={forgotEmail}
+                  onChange={(e) => { setForgotEmail(e.target.value); setForgotError(''); }}
+                  placeholder="researcher@institute.edu"
+                  className="input-glass w-full pl-10 pr-4 py-3 rounded font-['Geist'] text-sm text-white placeholder-gray-600 focus:border-[#FBFF00] transition-all"
+                />
+              </div>
+
+              {/* Error */}
+              {forgotError && (
+                <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                  <span className="material-symbols-outlined text-black text-sm">warning</span>
+                  <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{forgotError}</span>
+                </div>
+              )}
+
+              {/* Send OTP button */}
+              <button
+                type="button"
+                onClick={handleSendOTP}
+                className="btn-primary w-full py-3.5 font-['JetBrains_Mono'] text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-sm">send</span>
+                Send OTP
+              </button>
+
+              {/* Back link */}
+              <button
+                type="button"
+                onClick={() => { setShowForgotKey(false); setForgotEmail(''); setForgotError(''); }}
+                className="font-['JetBrains_Mono'] text-xs text-gray-500 hover:text-[#FBFF00] transition-colors cursor-pointer uppercase tracking-wider text-center"
+              >
+                ← Back to Sign In
+              </button>
+            </div>
+          ) : (
+            /* ── Normal login form ── */
+            <>
           <h2 className="font-['Space_Grotesk'] text-xl font-semibold text-white mb-1">
             Sign in
           </h2>
@@ -115,6 +183,7 @@ export default function LoginPage({ onLogin, onNavigateToSignup }) {
             <div className="text-right -mt-3">
               <button
                 type="button"
+                onClick={() => setShowForgotKey(true)}
                 className="font-['JetBrains_Mono'] text-xs text-gray-500 hover:text-[#FBFF00] transition-colors cursor-pointer uppercase tracking-wider"
               >
                 Forgot access key?
@@ -167,6 +236,8 @@ export default function LoginPage({ onLogin, onNavigateToSignup }) {
               Request access
             </button>
           </p>
+            </>
+          )}
         </div>
 
         {/* Footer */}

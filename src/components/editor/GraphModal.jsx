@@ -72,16 +72,29 @@ function MiniChart({ type, data, xLabel, yLabel, color }) {
       ctx.fillText(v.toFixed(1), pad.left - 6, y + 3);
     }
 
-    // X axis labels
+    // X axis labels — use index-based positions for bar chart
     ctx.textAlign = 'center';
-    xs.forEach(x => ctx.fillText(x, toCanvasX(x), h - pad.bottom + 14));
+    if (type === 'bar') {
+      const count2 = data.rows.length;
+      const availW2 = w - pad.left - pad.right;
+      const slotW2 = availW2 / count2;
+      xs.forEach((x, i) => {
+        const cx = pad.left + slotW2 * i + slotW2 / 2;
+        ctx.fillText(x, cx, h - pad.bottom + 14);
+      });
+    } else {
+      xs.forEach(x => ctx.fillText(x, toCanvasX(x), h - pad.bottom + 14));
+    }
 
     const accentColor = color || '#FBFF00';
 
     if (type === 'bar') {
-      const barW = Math.max(4, (w - pad.left - pad.right) / xs.length - 4);
-      data.rows.forEach(row => {
-        const cx = toCanvasX(row[xKey]);
+      const count = data.rows.length;
+      const availW = w - pad.left - pad.right;
+      const slotW = availW / count;
+      const barW = Math.max(4, slotW * 0.6);
+      data.rows.forEach((row, i) => {
+        const cx = pad.left + slotW * i + slotW / 2;
         const cy = toCanvasY(row[yKey]);
         const barH = (h - pad.bottom) - cy;
         ctx.fillStyle = accentColor + '99';

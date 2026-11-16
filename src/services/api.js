@@ -105,8 +105,8 @@ export const apiService = {
     return await res.json();
   },
 
-  // Fork a publication (Django DRF POST /api/v1/publications/:id/fork/)
-  async forkPublication(pubId) {
+  // Vouch a publication (Django DRF POST /api/v1/publications/:id/fork/)
+  async vouchPublication(pubId) {
     if (USE_MOCK) {
       const pub = initialPublications.find(p => p.id === pubId);
       if (pub) pub.forks += 1;

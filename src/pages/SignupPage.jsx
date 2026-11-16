@@ -136,7 +136,12 @@ export default function SignupPage({ onSignup, onNavigateToLogin }) {
                       className={`input-glass w-full pl-10 pr-4 py-3 rounded font-['Geist'] text-sm text-white placeholder-gray-600 transition-all ${errors.fullName ? 'border-red-500/60' : ''}`}
                     />
                   </div>
-                  {errors.fullName && <span className="font-['JetBrains_Mono'] text-[10px] text-red-400">{errors.fullName}</span>}
+                  {errors.fullName && (
+                    <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                      <span className="material-symbols-outlined text-black text-sm">warning</span>
+                      <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{errors.fullName}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Email */}
@@ -154,7 +159,12 @@ export default function SignupPage({ onSignup, onNavigateToLogin }) {
                       className={`input-glass w-full pl-10 pr-4 py-3 rounded font-['Geist'] text-sm text-white placeholder-gray-600 transition-all ${errors.email ? 'border-red-500/60' : ''}`}
                     />
                   </div>
-                  {errors.email && <span className="font-['JetBrains_Mono'] text-[10px] text-red-400">{errors.email}</span>}
+                  {errors.email && (
+                    <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                      <span className="material-symbols-outlined text-black text-sm">warning</span>
+                      <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{errors.email}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Institution */}
@@ -172,7 +182,12 @@ export default function SignupPage({ onSignup, onNavigateToLogin }) {
                       className={`input-glass w-full pl-10 pr-4 py-3 rounded font-['Geist'] text-sm text-white placeholder-gray-600 transition-all ${errors.institution ? 'border-red-500/60' : ''}`}
                     />
                   </div>
-                  {errors.institution && <span className="font-['JetBrains_Mono'] text-[10px] text-red-400">{errors.institution}</span>}
+                  {errors.institution && (
+                    <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                      <span className="material-symbols-outlined text-black text-sm">warning</span>
+                      <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{errors.institution}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Research Domain */}
@@ -192,7 +207,12 @@ export default function SignupPage({ onSignup, onNavigateToLogin }) {
                     </select>
                     <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-lg pointer-events-none">expand_more</span>
                   </div>
-                  {errors.domain && <span className="font-['JetBrains_Mono'] text-[10px] text-red-400">{errors.domain}</span>}
+                  {errors.domain && (
+                    <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                      <span className="material-symbols-outlined text-black text-sm">warning</span>
+                      <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{errors.domain}</span>
+                    </div>
+                  )}
                 </div>
 
                 <button
@@ -230,7 +250,12 @@ export default function SignupPage({ onSignup, onNavigateToLogin }) {
                       <span className="material-symbols-outlined text-lg">{showPassword ? 'visibility_off' : 'visibility'}</span>
                     </button>
                   </div>
-                  {errors.password && <span className="font-['JetBrains_Mono'] text-[10px] text-red-400">{errors.password}</span>}
+                  {errors.password && (
+                    <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                      <span className="material-symbols-outlined text-black text-sm">warning</span>
+                      <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{errors.password}</span>
+                    </div>
+                  )}
                   {/* Password strength bar */}
                   {form.password && (
                     <div className="flex gap-1 mt-1">
@@ -259,7 +284,12 @@ export default function SignupPage({ onSignup, onNavigateToLogin }) {
                       <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#FBFF00] text-lg">check_circle</span>
                     )}
                   </div>
-                  {errors.confirmPassword && <span className="font-['JetBrains_Mono'] text-[10px] text-red-400">{errors.confirmPassword}</span>}
+                  {errors.confirmPassword && (
+                    <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                      <span className="material-symbols-outlined text-black text-sm">warning</span>
+                      <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{errors.confirmPassword}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Terms */}
@@ -277,7 +307,12 @@ export default function SignupPage({ onSignup, onNavigateToLogin }) {
                     <span className="text-[#FBFF00] hover:underline cursor-pointer">Data Usage Policy</span>.
                   </span>
                 </label>
-                {errors.agreeTerms && <span className="font-['JetBrains_Mono'] text-[10px] text-red-400">{errors.agreeTerms}</span>}
+                {errors.agreeTerms && (
+                    <div className="animate-slide-in-left flex items-center gap-2 bg-[rgb(251,255,0)] border border-yellow-600/30 px-3 py-1 shadow-md">
+                      <span className="material-symbols-outlined text-black text-sm">warning</span>
+                      <span className="font-['JetBrains_Mono'] text-xs font-semibold text-black">{errors.agreeTerms}</span>
+                    </div>
+                  )}
 
                 <div className="flex gap-3 mt-2">
                   <button
