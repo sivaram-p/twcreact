@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navigation from './components/Navigation';
 import LibraryFeed from './pages/LibraryFeed';
+import ExplorePage from './pages/ExplorePage';
 import DocumentEditor from './pages/DocumentEditor';
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
@@ -55,8 +56,9 @@ export default function App() {
   const renderActiveScreen = () => {
     switch (activeTab) {
       case 'library':
-      case 'explore':
         return <LibraryFeed />;
+      case 'explore':
+        return <ExplorePage />;
       case 'editor':
         return <DocumentEditor />;
       case 'profile':

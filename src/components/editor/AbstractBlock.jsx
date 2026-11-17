@@ -21,11 +21,7 @@ export default function AbstractBlock({ content, onChange, onWarning }) {
     }
   };
 
-  const getWordCountColor = () => {
-    if (wordCount < ABSTRACT_MIN) return '#ff6b6b';
-    if (wordCount > ABSTRACT_MAX) return '#ff9f43';
-    return '#FBFF00';
-  };
+  const getWordCountColor = () => '#FBFF00';
 
   const getStatus = () => {
     if (wordCount < ABSTRACT_MIN) return `${ABSTRACT_MIN - wordCount} words short`;

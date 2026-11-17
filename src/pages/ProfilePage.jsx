@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import GlassCard from '../components/GlassCard';
+import Modal from '../components/Modal';
+import DocumentViewer from './DocumentViewer';
 import { apiService } from '../services/api';
 
 const AUTHOR_PUBS = [
@@ -16,6 +18,8 @@ export default function ProfilePage({ onLogout }) {
   const [loading, setLoading] = useState(true);
   const [messageToast, setMessageToast] = useState('');
   const [pubSearch, setPubSearch] = useState('');
+  const [selectedPub, setSelectedPub] = useState(null);
+  const [readingPub, setReadingPub] = useState(null);
 
   useEffect(() => {
     async function fetchProfileData() {
@@ -201,18 +205,36 @@ export default function ProfilePage({ onLogout }) {
                     ))}
                   </div>
                 </div>
-                <div className="flex items-center gap-4 text-gray-400 font-['JetBrains_Mono'] text-xs pt-1 border-t border-white/10">
-                  <div className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-base text-[#FBFF00]">volunteer_activism</span>
-                    <span>{pub.vouches}</span>
+                <div className="mt-1 pt-3 border-t border-white/10 flex flex-wrap justify-between items-center gap-3">
+                  {/* Stats */}
+                  <div className="flex items-center gap-4 text-gray-400 font-['JetBrains_Mono'] text-xs">
+                    <div className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-base text-[#FBFF00]">volunteer_activism</span>
+                      <span>{pub.vouches}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-base text-[#FBFF00]">visibility</span>
+                      <span>{pub.views}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-base text-[#FBFF00]">bookmark</span>
+                      <span>{pub.bookmarks}</span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-base text-[#FBFF00]">visibility</span>
-                    <span>{pub.views}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-base text-[#FBFF00]">bookmark</span>
-                    <span>{pub.bookmarks}</span>
+                  {/* Action buttons */}
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={() => { navigator.clipboard?.writeText(window.location.href); }}
+                      className="flex items-center gap-1 text-gray-400 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-base">share</span>
+                    </button>
+                    <button
+                      onClick={() => setSelectedPub(pub)}
+                      className="btn-primary px-4 py-1.5 font-['JetBrains_Mono'] text-xs uppercase font-bold tracking-wider cursor-pointer"
+                    >
+                      Read Abstract
+                    </button>
                   </div>
                 </div>
               </GlassCard>
@@ -220,6 +242,40 @@ export default function ProfilePage({ onLogout }) {
           )}
         </div>
       </section>
+
+      {/* Abstract Modal */}
+      <Modal
+        isOpen={!!selectedPub}
+        onClose={() => setSelectedPub(null)}
+        title={selectedPub?.title || 'Publication Abstract'}
+        onReadDocument={() => { setReadingPub(selectedPub); setSelectedPub(null); }}
+      >
+        {selectedPub && (
+          <div className="space-y-4">
+            <div className="flex justify-between items-center font-mono text-xs text-[#FBFF00]">
+              <span>{selectedPub.journal}</span>
+              <span>{selectedPub.date}</span>
+            </div>
+            <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs text-gray-400 border-b border-white/10 pb-3">
+              <span className="material-symbols-outlined text-sm text-[#FBFF00]">visibility</span>
+              <span><span className="text-white font-semibold">{selectedPub.views}</span> researchers read the full document</span>
+            </div>
+            <p className="text-gray-200 text-sm leading-relaxed">
+              This paper presents original research on {selectedPub.title.toLowerCase()}. The study investigates key mechanisms and proposes novel contributions to the field, validated through rigorous experimental methodology and peer review.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-2">
+              {selectedPub.tags.map((tag, i) => (
+                <span key={i} className="domain-tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      {/* Document Viewer */}
+      {readingPub && (
+        <DocumentViewer publication={readingPub} onClose={() => setReadingPub(null)} />
+      )}
     </main>
   );
 }

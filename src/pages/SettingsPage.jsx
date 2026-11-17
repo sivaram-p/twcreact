@@ -194,11 +194,11 @@ export default function SettingsPage({ onLogout }) {
         <label className="font-['JetBrains_Mono'] text-xs text-gray-400 uppercase tracking-widest">Research Domains</label>
         <div className="flex flex-wrap gap-2">
           {account.domains.map((d) => (
-            <span key={d} className="px-2 py-0.5 bg-white/10 border border-white/20 text-xs font-mono text-[#FBFF00] flex items-center gap-1">
+            <span key={d} className="domain-tag">
               {d}
               <button
                 onClick={() => setAccount(prev => ({ ...prev, domains: prev.domains.filter(x => x !== d) }))}
-                className="ml-1 text-gray-400 hover:text-white cursor-pointer leading-none"
+                className="text-[#111111] hover:opacity-60 cursor-pointer leading-none"
               >
                 ×
               </button>
@@ -284,14 +284,15 @@ export default function SettingsPage({ onLogout }) {
 
       {/* Danger Zone */}
       <div className="mt-4">
-        <div className="p-4 bg-red-500/5 border border-red-500/20 rounded flex items-center justify-between">
+        <div className="p-4 border-t border-white/10 flex items-center justify-between mt-4">
           <div>
-            <h4 className="font-['JetBrains_Mono'] text-xs font-semibold text-red-400 mb-1">Delete Research Account</h4>
+            <h4 className="font-['JetBrains_Mono'] text-xs font-semibold text-white mb-1">Delete Research Account</h4>
             <p className="text-gray-500 text-xs font-['Geist']">Permanently removes your profile, publications, and all associated data.</p>
           </div>
           <button
             onClick={() => setShowDeleteConfirm(true)}
-            className="px-4 py-2 bg-red-500/10 border border-red-500/40 text-red-400 font-['JetBrains_Mono'] text-xs uppercase hover:bg-red-500/20 cursor-pointer"
+            className="px-4 py-2 bg-red-600 text-white font-['JetBrains_Mono'] text-xs uppercase font-bold hover:bg-red-700 transition-colors cursor-pointer"
+            style={{ borderRadius: 0 }}
           >
             Delete Account
           </button>
@@ -309,7 +310,7 @@ export default function SettingsPage({ onLogout }) {
             <p className="font-['Geist'] text-sm text-gray-400">This action is <span className="text-red-400 font-semibold">irreversible</span>. All your research data, publications, and profile will be permanently erased.</p>
             <div className="flex gap-3 justify-end">
               <button onClick={() => setShowDeleteConfirm(false)} className="btn-glass px-5 py-2 text-xs uppercase cursor-pointer">Cancel</button>
-              <button onClick={() => { setShowDeleteConfirm(false); showToast('Account deletion requested.'); }} className="px-5 py-2 bg-red-500/20 border border-red-500/40 text-red-400 font-['JetBrains_Mono'] text-xs uppercase hover:bg-red-500/30 cursor-pointer">Delete Forever</button>
+              <button onClick={() => { setShowDeleteConfirm(false); showToast('Account deletion requested.'); }} className="px-5 py-2 bg-red-600 text-white font-['JetBrains_Mono'] text-xs uppercase font-bold hover:bg-red-700 transition-colors cursor-pointer" style={{ borderRadius: 0 }}>Delete Forever</button>
             </div>
           </div>
         </div>
@@ -539,7 +540,7 @@ export default function SettingsPage({ onLogout }) {
             <p className="font-['Geist'] text-sm text-gray-400">Are you sure you want to disconnect from your research session?</p>
             <div className="flex gap-3 justify-end">
               <button onClick={() => setShowLogoutConfirm(false)} className="btn-glass px-5 py-2 text-xs uppercase cursor-pointer">Cancel</button>
-              <button onClick={onLogout} className="px-5 py-2 bg-red-500/20 border border-red-500/40 text-red-400 font-['JetBrains_Mono'] text-xs uppercase hover:bg-red-500/30 cursor-pointer">Sign Out</button>
+              <button onClick={onLogout} className="px-5 py-2 bg-red-600 text-white font-['JetBrains_Mono'] text-xs uppercase font-bold hover:bg-red-700 transition-colors cursor-pointer" style={{ borderRadius: 0 }}>Sign Out</button>
             </div>
           </div>
         </div>

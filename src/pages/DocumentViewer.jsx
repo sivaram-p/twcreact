@@ -76,7 +76,14 @@ export default function DocumentViewer({ publication, onClose }) {
   const doc = SAMPLE_DOC;
   const [activeSection, setActiveSection] = useState('abstract');
   const [showToc, setShowToc] = useState(true);
+  const [vouched, setVouched] = useState(false);
+  const [vouchCount, setVouchCount] = useState(publication?.forks ?? 12);
   const contentRef = useRef(null);
+
+  const handleVouch = () => {
+    setVouched(prev => !prev);
+    setVouchCount(prev => vouched ? prev - 1 : prev + 1);
+  };
 
   const allSections = [
     { id: 'abstract', label: 'Abstract' },
@@ -126,7 +133,7 @@ export default function DocumentViewer({ publication, onClose }) {
           </button>
           <div className="doc-viewer-topbar-divider" />
           <div className="doc-viewer-topbar-meta">
-            <span className="doc-viewer-domain-chip">{domain}</span>
+            <span className="domain-tag">{domain}</span>
             <span className="doc-viewer-topbar-doi">
               <span className="material-symbols-outlined">link</span>
               {doc.metadata.doi}
@@ -179,14 +186,17 @@ export default function DocumentViewer({ publication, onClose }) {
                 <span className="material-symbols-outlined">calendar_today</span>
                 <span>{publishedDate}</span>
               </div>
-              <div className="doc-viewer-toc-stat">
-                <span className="material-symbols-outlined">volunteer_activism</span>
-                <span>{publication?.forks ?? 12} vouches</span>
-              </div>
-              <div className="doc-viewer-toc-stat">
-                <span className="material-symbols-outlined">rate_review</span>
-                <span>{publication?.reviews ?? 4} reviews</span>
-              </div>
+              <button
+                onClick={handleVouch}
+                className={`doc-viewer-toc-stat cursor-pointer transition-colors ${vouched ? 'text-[#FBFF00]' : 'hover:text-[#FBFF00]'}`}
+                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left' }}
+              >
+                <span
+                  className="material-symbols-outlined"
+                  style={{ fontVariationSettings: vouched ? "'FILL' 1" : "'FILL' 0" }}
+                >volunteer_activism</span>
+                <span>{vouchCount} vouches</span>
+              </button>
               <div className="doc-viewer-toc-stat-relevance">
                 <span className="doc-viewer-relevance-score">{publication?.relevance ?? 98.4}</span>
                 <span className="doc-viewer-relevance-label">Relevance Score</span>
@@ -196,7 +206,7 @@ export default function DocumentViewer({ publication, onClose }) {
             {/* Tags */}
             <div className="doc-viewer-toc-tags">
               {tags.map((tag, i) => (
-                <span key={i} className="doc-viewer-tag">#{tag}</span>
+                <span key={i} className="doc-viewer-tag">{tag}</span>
               ))}
             </div>
           </aside>

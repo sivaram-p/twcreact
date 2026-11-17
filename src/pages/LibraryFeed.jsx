@@ -14,6 +14,8 @@ export default function LibraryFeed() {
   const [selectedPub, setSelectedPub] = useState(null);
   const [readingPub, setReadingPub] = useState(null);
   const [shareNotice, setShareNotice] = useState('');
+  const [vouchedIds, setVouchedIds] = useState(new Set());
+  const [savedIds, setSavedIds] = useState(new Set());
 
   const loadPublications = async () => {
     setLoading(true);
@@ -32,13 +34,33 @@ export default function LibraryFeed() {
   }, [selectedDomain]);
 
   const handleVouch = async (id) => {
+    const alreadyVouched = vouchedIds.has(id);
+    // Optimistic toggle
+    setVouchedIds(prev => {
+      const next = new Set(prev);
+      alreadyVouched ? next.delete(id) : next.add(id);
+      return next;
+    });
+    setPublications(prev => prev.map(p =>
+      p.id === id
+        ? { ...p, vouches: (p.vouches ?? p.forks ?? 0) + (alreadyVouched ? -1 : 1) }
+        : p
+    ));
     try {
-      const res = await apiService.vouchPublication(id);
-      if (res.success) {
-        setPublications(prev => prev.map(p => p.id === id ? { ...p, forks: res.forks } : p));
-      }
+      await apiService.vouchPublication(id);
     } catch (err) {
       console.error('Failed to vouch publication:', err);
+      // Revert on error
+      setVouchedIds(prev => {
+        const next = new Set(prev);
+        alreadyVouched ? next.add(id) : next.delete(id);
+        return next;
+      });
+      setPublications(prev => prev.map(p =>
+        p.id === id
+          ? { ...p, vouches: (p.vouches ?? p.forks ?? 0) + (alreadyVouched ? 1 : -1) }
+          : p
+      ));
     }
   };
 
@@ -200,25 +222,37 @@ export default function LibraryFeed() {
                 <div className="flex gap-4">
                   <button
                     onClick={() => handleVouch(paper.id)}
-                    className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
+                    className={`flex items-center gap-1.5 transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer ${
+                      vouchedIds.has(paper.id)
+                        ? 'text-[#FBFF00]'
+                        : 'text-gray-300 hover:text-[#FBFF00]'
+                    }`}
                   >
-                    <span className="material-symbols-outlined text-base">volunteer_activism</span>
+                    <span
+                      className="material-symbols-outlined text-base"
+                      style={{ fontVariationSettings: vouchedIds.has(paper.id) ? "'FILL' 1" : "'FILL' 0" }}
+                    >volunteer_activism</span>
                     <span>Vouch ({paper.vouches ?? paper.forks})</span>
                   </button>
 
-                  <button
-                    onClick={() => setSelectedPub(paper)}
-                    className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-base">rate_review</span>
-                    <span>Review ({paper.reviews})</span>
-                  </button>
                   <button
                     onClick={() => handleShare(paper)}
                     className="flex items-center gap-1.5 text-gray-300 hover:text-[#FBFF00] transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-base">share</span>
                     <span>Share</span>
+                  </button>
+                  <button
+                    onClick={() => setSavedIds(prev => { const n = new Set(prev); n.has(paper.id) ? n.delete(paper.id) : n.add(paper.id); return n; })}
+                    className={`flex items-center gap-1.5 transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer ${
+                      savedIds.has(paper.id) ? 'text-[#FBFF00]' : 'text-gray-300 hover:text-[#FBFF00]'
+                    }`}
+                  >
+                    <span
+                      className="material-symbols-outlined text-base"
+                      style={{ fontVariationSettings: savedIds.has(paper.id) ? "'FILL' 1" : "'FILL' 0" }}
+                    >bookmark</span>
+                    <span>{savedIds.has(paper.id) ? 'Saved' : 'Save'}</span>
                   </button>
                 </div>
 
@@ -251,13 +285,18 @@ export default function LibraryFeed() {
               <span>Authors: {selectedPub.authors}</span>
               <span>Published: {selectedPub.publishedDate}</span>
             </div>
+            {/* Views counter */}
+            <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs text-gray-400 border-b border-white/10 pb-3">
+              <span className="material-symbols-outlined text-sm text-[#FBFF00]">visibility</span>
+              <span><span className="text-white font-semibold">{selectedPub.views ?? '1.2k'}</span> researchers read the full document</span>
+            </div>
             <p className="text-gray-200 text-sm leading-relaxed whitespace-pre-line">
               {selectedPub.abstract}
             </p>
             <div className="flex gap-2 pt-2">
               {selectedPub.tags?.map((tag, idx) => (
-                <span key={idx} className="px-2 py-1 bg-white/10 border border-white/20 text-xs font-mono text-[#FBFF00]">
-                  #{tag}
+                <span key={idx} className="domain-tag">
+                  {tag}
                 </span>
               ))}
             </div>
