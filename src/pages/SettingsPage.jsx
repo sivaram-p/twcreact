@@ -610,6 +610,14 @@ export default function SettingsPage({ onLogout }) {
                 {item.label}
               </button>
             ))}
+            {/* Log Out — mobile only */}
+            <button
+              onClick={() => setShowLogoutConfirm(true)}
+              className="px-4 py-2 font-['JetBrains_Mono'] text-xs whitespace-nowrap cursor-pointer glass-panel text-red-400 flex items-center gap-1.5 shrink-0"
+            >
+              <span className="material-symbols-outlined text-sm">logout</span>
+              Log Out
+            </button>
           </div>
 
           <GlassCard className="flex flex-col gap-8 p-6 md:p-8">

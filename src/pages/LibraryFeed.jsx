@@ -78,7 +78,7 @@ export default function LibraryFeed() {
       <DocumentViewer publication={readingPub} onClose={() => setReadingPub(null)} />
     )}
     {!readingPub && (
-    <main className="flex-grow w-full max-w-[1440px] mx-auto px-4 md:px-12 py-8 flex flex-col gap-6 md:grid md:grid-cols-12">
+    <main className="flex-grow w-full max-w-[1440px] mx-auto px-4 md:px-12 py-6 md:py-8 pb-24 md:pb-8 flex flex-col gap-6 md:grid md:grid-cols-12">
       {/* Toast Share Notification */}
       {shareNotice && (
         <div className="fixed top-20 right-6 z-50 bg-[#FBFF00] text-[#1c1d00] font-['JetBrains_Mono'] text-xs uppercase px-4 py-3 rounded shadow-[0_0_20px_rgba(251,255,0,0.5)] flex items-center gap-2 animate-bounce">
@@ -190,36 +190,37 @@ export default function LibraryFeed() {
         ) : (
           publications.map((paper) => (
             <GlassCard key={paper.id} className="flex flex-col gap-4">
-              <div className="flex justify-between items-start gap-4">
-                <div>
-                  <div className="flex items-center gap-3 mb-2 font-['JetBrains_Mono'] text-xs">
-                    <span className="domain-tag">
-                      {paper.domain}
-                    </span>
-                    <span className="text-gray-400">Published: {paper.publishedDate}</span>
-                  </div>
-                  <h3 className="font-['Space_Grotesk'] text-xl md:text-2xl font-semibold text-white mb-1 leading-snug">
-                    {paper.title}
-                  </h3>
-                  <p className="text-gray-400 font-['JetBrains_Mono'] text-xs mb-3">
-                    Authors: {paper.authors}
-                  </p>
-                </div>
-
-                <div className="text-[#FBFF00] flex flex-col items-end shrink-0">
-                  <span className="font-['Space_Grotesk'] text-2xl font-bold">{paper.relevance}</span>
-                  <span className="font-['JetBrains_Mono'] text-[10px] text-gray-400 uppercase tracking-widest">
-                    Relevance
+              {/* Top meta row: domain tag + date + relevance */}
+              <div className="flex items-start justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-3 font-['JetBrains_Mono'] text-xs flex-wrap">
+                  <span className="domain-tag">
+                    {paper.domain}
                   </span>
+                  <span className="text-gray-400">Published: {paper.publishedDate}</span>
                 </div>
+                <div className="text-[#FBFF00] flex items-baseline gap-1 shrink-0">
+                  <span className="font-['Space_Grotesk'] text-xl font-bold leading-none">{paper.relevance}</span>
+                  <span className="font-['JetBrains_Mono'] text-[9px] text-gray-400 uppercase tracking-widest">Rel.</span>
+                </div>
+              </div>
+
+              {/* Title + Authors */}
+              <div>
+                <h3 className="font-['Space_Grotesk'] text-lg md:text-2xl font-semibold text-white mb-1 leading-snug">
+                  {paper.title}
+                </h3>
+                <p className="text-gray-400 font-['JetBrains_Mono'] text-xs">
+                  {paper.authors}
+                </p>
               </div>
 
               <p className="text-gray-300 font-['Geist'] text-sm leading-relaxed line-clamp-3">
                 {paper.abstract}
               </p>
 
-              <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
-                <div className="flex gap-4">
+              {/* Action row */}
+              <div className="mt-2 pt-4 border-t border-white/10 flex flex-wrap gap-3 justify-between items-center">
+                <div className="flex flex-wrap gap-3">
                   <button
                     onClick={() => handleVouch(paper.id)}
                     className={`flex items-center gap-1.5 transition-colors font-['JetBrains_Mono'] text-xs uppercase cursor-pointer ${
@@ -258,7 +259,7 @@ export default function LibraryFeed() {
 
                 <button
                   onClick={() => setSelectedPub(paper)}
-                  className="btn-primary px-4 py-2 font-['JetBrains_Mono'] text-xs uppercase font-bold tracking-wider cursor-pointer"
+                  className="btn-primary px-4 py-2 font-['JetBrains_Mono'] text-xs uppercase font-bold tracking-wider cursor-pointer w-full sm:w-auto"
                 >
                   Read Abstract
                 </button>

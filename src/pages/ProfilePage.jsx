@@ -64,7 +64,7 @@ export default function ProfilePage({ onLogout }) {
   }
 
   return (
-    <main className="flex-grow w-full max-w-[1440px] mx-auto px-4 md:px-12 pt-8 pb-16 flex flex-col gap-8">
+    <main className="flex-grow w-full max-w-[1440px] mx-auto px-4 md:px-12 pt-6 md:pt-8 pb-24 md:pb-12 flex flex-col gap-6 md:gap-8">
       {/* Toast Notification */}
       {messageToast && (
         <div className="fixed top-20 right-6 z-50 bg-[#FBFF00] text-[#1c1d00] font-['JetBrains_Mono'] text-xs uppercase px-4 py-3 rounded shadow-[0_0_20px_rgba(251,255,0,0.5)] flex items-center gap-2 animate-bounce">
@@ -74,8 +74,8 @@ export default function ProfilePage({ onLogout }) {
       )}
 
       {/* User Profile Header Card */}
-      <GlassCard className="p-8 rounded-lg flex flex-col md:flex-row gap-8 items-start md:items-center">
-        <div className="w-32 h-32 md:w-44 md:h-44 rounded-full border-2 border-[#FBFF00]/40 overflow-hidden shrink-0 shadow-[0_0_25px_rgba(251,255,0,0.25)]">
+      <GlassCard className="p-5 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8 items-start md:items-center">
+        <div className="w-20 h-20 md:w-44 md:h-44 rounded-full border-2 border-[#FBFF00]/40 overflow-hidden shrink-0 shadow-[0_0_25px_rgba(251,255,0,0.25)]">
           <img
             src={profile.avatarUrl}
             alt={profile.name}
@@ -83,9 +83,9 @@ export default function ProfilePage({ onLogout }) {
           />
         </div>
 
-        <div className="flex-grow flex flex-col gap-4">
+        <div className="flex-grow flex flex-col gap-3 md:gap-4 min-w-0">
           <div>
-            <h1 className="font-['Space_Grotesk'] text-3xl md:text-4xl font-bold text-white mb-1">
+            <h1 className="font-['Space_Grotesk'] text-2xl md:text-4xl font-bold text-white mb-1">
               {profile.name}
             </h1>
             <p className="font-['JetBrains_Mono'] text-xs text-[#FBFF00] uppercase tracking-wider font-semibold">
@@ -93,14 +93,14 @@ export default function ProfilePage({ onLogout }) {
             </p>
           </div>
 
-          <p className="text-gray-300 font-['Geist'] max-w-2xl text-sm leading-relaxed">
+          <p className="text-gray-300 font-['Geist'] max-w-2xl text-sm leading-relaxed line-clamp-3 md:line-clamp-none">
             {profile.bio}
           </p>
 
-          <div className="flex gap-4 mt-2">
+          <div className="flex flex-wrap gap-3 mt-1">
             <button
               onClick={handleFollowToggle}
-              className={`px-6 py-2.5 font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-5 py-2 font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-all cursor-pointer ${
                 profile.following
                   ? 'bg-white/10 text-[#FBFF00] border border-[#FBFF00]'
                   : 'btn-primary'
@@ -111,7 +111,7 @@ export default function ProfilePage({ onLogout }) {
 
             <button
               onClick={handleMessage}
-              className="btn-glass px-6 py-2.5 text-xs uppercase tracking-wider border-[#FBFF00]/40 hover:border-[#FBFF00] cursor-pointer"
+              className="btn-glass px-5 py-2 text-xs uppercase tracking-wider border-[#FBFF00]/40 hover:border-[#FBFF00] cursor-pointer"
             >
               Message
             </button>
@@ -119,7 +119,7 @@ export default function ProfilePage({ onLogout }) {
             {onLogout && (
               <button
                 onClick={onLogout}
-                className="px-6 py-2.5 border border-red-500/30 text-red-400 font-['JetBrains_Mono'] text-xs uppercase tracking-wider hover:bg-red-500/10 hover:border-red-500 transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2 border border-red-500/30 text-red-400 font-['JetBrains_Mono'] text-xs uppercase tracking-wider hover:bg-red-500/10 hover:border-red-500 transition-all cursor-pointer flex items-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-sm">power_settings_new</span>
                 Disconnect
@@ -130,45 +130,48 @@ export default function ProfilePage({ onLogout }) {
       </GlassCard>
 
       {/* Stats Bento Cards */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="grid grid-cols-3 gap-3 md:gap-6">
         {/* Card 1 */}
-        <GlassCard hoverEffect={true} className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-gray-400 font-['JetBrains_Mono'] text-xs">
-            <span className="material-symbols-outlined text-[#FBFF00]">article</span>
-            <span>Published Papers</span>
+        <GlassCard hoverEffect={true} className="flex flex-col gap-1 md:gap-2 p-3 md:p-5">
+          <div className="flex items-center gap-1.5 text-gray-400 font-['JetBrains_Mono'] text-[9px] md:text-xs">
+            <span className="material-symbols-outlined text-[#FBFF00] text-sm md:text-base">article</span>
+            <span className="hidden sm:inline">Published Papers</span>
+            <span className="sm:hidden">Papers</span>
           </div>
-          <div className="font-['Space_Grotesk'] text-4xl font-bold text-white my-1">
+          <div className="font-['Space_Grotesk'] text-2xl md:text-4xl font-bold text-white">
             {profile.stats.publishedPapers}
           </div>
-          <div className="text-gray-400 font-['JetBrains_Mono'] text-xs">
+          <div className="text-gray-400 font-['JetBrains_Mono'] text-[9px] md:text-xs hidden sm:block">
             +{profile.stats.papersThisYear} this year
           </div>
         </GlassCard>
 
         {/* Card 2 */}
-        <GlassCard hoverEffect={true} className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-gray-400 font-['JetBrains_Mono'] text-xs">
-            <span className="material-symbols-outlined text-[#FBFF00]">volunteer_activism</span>
-            <span>Researcher Vouches</span>
+        <GlassCard hoverEffect={true} className="flex flex-col gap-1 md:gap-2 p-3 md:p-5">
+          <div className="flex items-center gap-1.5 text-gray-400 font-['JetBrains_Mono'] text-[9px] md:text-xs">
+            <span className="material-symbols-outlined text-[#FBFF00] text-sm md:text-base">volunteer_activism</span>
+            <span className="hidden sm:inline">Researcher Vouches</span>
+            <span className="sm:hidden">Vouches</span>
           </div>
-          <div className="font-['Space_Grotesk'] text-4xl font-bold text-white my-1">
+          <div className="font-['Space_Grotesk'] text-2xl md:text-4xl font-bold text-white">
             {profile.stats.datasetForks.toLocaleString()}
           </div>
-          <div className="text-gray-400 font-['JetBrains_Mono'] text-xs">
+          <div className="text-gray-400 font-['JetBrains_Mono'] text-[9px] md:text-xs hidden sm:block">
             {profile.stats.globalRank} globally
           </div>
         </GlassCard>
 
         {/* Card 3 */}
-        <GlassCard hoverEffect={true} className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-gray-400 font-['JetBrains_Mono'] text-xs">
-            <span className="material-symbols-outlined text-[#FBFF00]">rate_review</span>
-            <span>Peer Reviews</span>
+        <GlassCard hoverEffect={true} className="flex flex-col gap-1 md:gap-2 p-3 md:p-5">
+          <div className="flex items-center gap-1.5 text-gray-400 font-['JetBrains_Mono'] text-[9px] md:text-xs">
+            <span className="material-symbols-outlined text-[#FBFF00] text-sm md:text-base">rate_review</span>
+            <span className="hidden sm:inline">Peer Reviews</span>
+            <span className="sm:hidden">Reviews</span>
           </div>
-          <div className="font-['Space_Grotesk'] text-4xl font-bold text-white my-1">
+          <div className="font-['Space_Grotesk'] text-2xl md:text-4xl font-bold text-white">
             {profile.stats.peerReviews}
           </div>
-          <div className="text-gray-400 font-['JetBrains_Mono'] text-xs">
+          <div className="text-gray-400 font-['JetBrains_Mono'] text-[9px] md:text-xs hidden sm:block">
             {profile.stats.status}
           </div>
         </GlassCard>
