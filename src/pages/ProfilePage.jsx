@@ -77,7 +77,7 @@ export default function ProfilePage({ onLogout }) {
       <GlassCard className="p-5 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8 items-start md:items-center">
         <div className="w-20 h-20 md:w-44 md:h-44 rounded-full border-2 border-[#FBFF00]/40 overflow-hidden shrink-0 shadow-[0_0_25px_rgba(251,255,0,0.25)]">
           <img
-            src={profile.avatarUrl}
+            /*src={ }*/
             alt={profile.name}
             className="w-full h-full object-cover"
           />
@@ -100,11 +100,10 @@ export default function ProfilePage({ onLogout }) {
           <div className="flex flex-wrap gap-3 mt-1">
             <button
               onClick={handleFollowToggle}
-              className={`px-5 py-2 font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                profile.following
-                  ? 'bg-white/10 text-[#FBFF00] border border-[#FBFF00]'
-                  : 'btn-primary'
-              }`}
+              className={`px-5 py-2 font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-all cursor-pointer ${profile.following
+                ? 'bg-white/10 text-[#FBFF00] border border-[#FBFF00]'
+                : 'btn-primary'
+                }`}
             >
               {profile.following ? 'Following' : 'Follow'}
             </button>

@@ -35,8 +35,8 @@ export default function Navigation({ activeTab, setActiveTab }) {
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
                 className={`font-['JetBrains_Mono'] text-xs uppercase tracking-widest px-3 py-1 transition-all duration-200 border-b-2 cursor-pointer ${isActive
-                    ? 'border-[#FBFF00] text-[#FBFF00] font-bold shadow-[inset_0_0_8px_rgba(251,255,0,0.3)] bg-white/5'
-                    : 'border-transparent text-gray-300 hover:text-[#FBFF00] hover:border-white/30'
+                  ? 'border-[#FBFF00] text-[#FBFF00] font-bold shadow-[inset_0_0_8px_rgba(251,255,0,0.3)] bg-white/5'
+                  : 'border-transparent text-gray-300 hover:text-[#FBFF00] hover:border-white/30'
                   }`}
               >
                 {item.label}
@@ -60,7 +60,7 @@ export default function Navigation({ activeTab, setActiveTab }) {
             className="w-10 h-10 rounded-full bg-surface-variant border border-white/20 flex items-center justify-center overflow-hidden cursor-pointer hover:border-[#FBFF00] transition-colors"
           >
             <img
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+              src=" auto=format&fit=crop&w=150&q=80"
               alt="Dr. Elena Rostova"
               className="w-full h-full object-cover"
             />
@@ -77,8 +77,8 @@ export default function Navigation({ activeTab, setActiveTab }) {
               key={item.id}
               onClick={() => setActiveTab(item.id)}
               className={`flex flex-col items-center justify-center w-full h-full rounded transition-all cursor-pointer ${isActive
-                  ? 'text-[#FBFF00] font-bold bg-white/5 shadow-[inset_0_0_8px_rgba(251,255,0,0.25)]'
-                  : 'text-gray-400 hover:text-[#FBFF00]'
+                ? 'text-[#FBFF00] font-bold bg-white/5 shadow-[inset_0_0_8px_rgba(251,255,0,0.25)]'
+                : 'text-gray-400 hover:text-[#FBFF00]'
                 }`}
             >
               <span className="material-symbols-outlined text-xl mb-0.5">

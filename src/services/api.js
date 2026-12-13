@@ -65,7 +65,7 @@ let initialProfile = {
   name: 'Dr. Elena Rostova',
   title: 'Principal Investigator, Neural Dynamics',
   bio: 'Focusing on the intersection of cognitive neuroscience and machine learning architectures. Developing predictive models for synaptic plasticity using recurrent neural networks.',
-  avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+  avatarUrl: 'auto=format&fit=crop&w=400&q=80',
   stats: {
     publishedPapers: 42,
     papersThisYear: 3,
@@ -94,8 +94,8 @@ export const apiService = {
         results = results.filter(p => p.domain.toLowerCase().includes(filters.domain.toLowerCase()));
       }
       if (filters.search) {
-        results = results.filter(p => 
-          p.title.toLowerCase().includes(filters.search.toLowerCase()) || 
+        results = results.filter(p =>
+          p.title.toLowerCase().includes(filters.search.toLowerCase()) ||
           p.abstract.toLowerCase().includes(filters.search.toLowerCase())
         );
       }
@@ -224,8 +224,8 @@ export const apiService = {
 };
 
 
-let login=()=>{}
-let signup=()=>{}
-let getProfile=()=>{
-  
+let login = () => { }
+let signup = () => { }
+let getProfile = () => {
+
 }
