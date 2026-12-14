@@ -41,8 +41,8 @@
 /* Design System Utilities */
 .glass-panel {
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   transition: all 0.3s ease;
 }
@@ -72,6 +72,7 @@
 
 .btn-glass {
   background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid #FBFF00;
   color: #FBFF00;
@@ -147,8 +148,8 @@
   justify-content: space-between;
   padding: 10px 20px;
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   position: sticky;
   top: 0;
@@ -358,8 +359,8 @@
   width: 230px;
   min-width: 230px;
   background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   padding: 20px 0;
   display: flex;
@@ -564,8 +565,8 @@
 /* ── Editor Blocks ────────────────────────────────── */
 .editor-block {
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.13);
   overflow: hidden;
   position: relative;
@@ -944,8 +945,8 @@
   flex-direction: column;
   gap: 14px;
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.13);
   overflow: hidden;
   position: relative;
@@ -1571,8 +1572,8 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -1593,8 +1594,8 @@
 
 .modal-panel {
   background: rgba(19, 19, 20, 0.97);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
   width: 100%;
@@ -2570,8 +2571,8 @@
   justify-content: space-between;
   padding: 10px 20px;
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   position: sticky;
   top: 0;
@@ -2709,8 +2710,8 @@
   width: 230px;
   min-width: 230px;
   background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   padding: 20px 0;
   display: flex;
@@ -2886,8 +2887,8 @@ button.doc-viewer-toc-stat.text-\[\#FBFF00\] {
 /* ── Paper Container ── */
 .doc-viewer-paper {
   background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 2px;
   padding: 48px 48px 64px;
