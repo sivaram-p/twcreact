@@ -53,17 +53,19 @@ FROM base as final
 # Use production node environment by default.
 ENV NODE_ENV production
 
+# Ensure the working directory is owned by the non-root node user.
+RUN chown -R node:node /usr/src/app
+
 # Run the application as a non-root user.
 USER node
 
-# Copy package.json so that package manager commands can be used.
-COPY package.json .
-COPY vite.config.js .
+# Copy package.json and vite.config.js with node ownership.
+COPY --chown=node:node package.json .
+COPY --chown=node:node vite.config.js .
 
-# Copy the production dependencies from the deps stage and also
-# the built application from the build stage into the image.
-COPY --from=build /usr/src/app/node_modules ./node_modules
-COPY --from=build /usr/src/app/dist ./dist
+# Copy the production dependencies and the built application with node ownership.
+COPY --chown=node:node --from=build /usr/src/app/node_modules ./node_modules
+COPY --chown=node:node --from=build /usr/src/app/dist ./dist
 
 
 # Expose the port that the application listens on.
