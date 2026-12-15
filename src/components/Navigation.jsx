@@ -60,9 +60,9 @@ export default function Navigation({ activeTab, setActiveTab }) {
             className="w-10 h-10 rounded-full bg-surface-variant border border-white/20 flex items-center justify-center overflow-hidden cursor-pointer hover:border-[#FBFF00] transition-colors"
           >
             <img
-              src=" auto=format&fit=crop&w=150&q=80"
+              src="https://i.pravatar.cc/150?img=32"
               alt="Dr. Elena Rostova"
-              className="w-full h-full object-cover"
+              class="w-full h-full object-cover"
             />
           </button>
         </div>

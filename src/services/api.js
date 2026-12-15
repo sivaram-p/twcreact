@@ -65,7 +65,7 @@ let initialProfile = {
   name: 'Dr. Elena Rostova',
   title: 'Principal Investigator, Neural Dynamics',
   bio: 'Focusing on the intersection of cognitive neuroscience and machine learning architectures. Developing predictive models for synaptic plasticity using recurrent neural networks.',
-  avatarUrl: 'auto=format&fit=crop&w=400&q=80',
+  avatarUrl: 'https://i.pravatar.cc/400?img=32',
   stats: {
     publishedPapers: 42,
     papersThisYear: 3,

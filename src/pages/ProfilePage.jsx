@@ -77,7 +77,7 @@ export default function ProfilePage({ onLogout }) {
       <GlassCard className="p-5 md:p-8 flex flex-col md:flex-row gap-5 md:gap-8 items-start md:items-center">
         <div className="w-20 h-20 md:w-44 md:h-44 rounded-full border-2 border-[#FBFF00]/40 overflow-hidden shrink-0 shadow-[0_0_25px_rgba(251,255,0,0.25)]">
           <img
-            /*src={ }*/
+            src="https://i.pravatar.cc/150?img=32"
             alt={profile.name}
             className="w-full h-full object-cover"
           />
